@@ -124,5 +124,14 @@ namespace LORAP.Archipelago
 
             Timing.Coroutine(AddLog());
         }
+
+
+
+        // Attempt at making deathlink Method
+        internal static void SendDeathlinkMessage()
+        {
+            LogMessage message = "Deathlink has activated (this is just a test message)";
+            OnMessageRecieved(message);
+        }
     }
 }

@@ -246,6 +246,10 @@ namespace LORAP.Patches
                     PlaythruManager.MarkReceptionCompletedIfReady(stageModel.ClassInfo._id, checkedAllLocations, true);
 
                     PlaythruManager.CheckEndConditions();
+                }//adding an else statement for deathlink
+                else
+                {
+                    SessionManager.SendDeathlinkMessage();
                 }
 
                 switch (stageModel.ClassInfo._id)
