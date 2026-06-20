@@ -249,7 +249,7 @@ namespace LORAP.Patches
                 }//adding an else statement for deathlink
                 else
                 {
-                    SessionManager.SendDeathlinkMessage();
+                    SessionManager.SendDeathLinkMessage();
                 }
 
                 switch (stageModel.ClassInfo._id)

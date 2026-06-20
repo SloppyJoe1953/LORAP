@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
 using Archipelago.MultiClient.Net;
+using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
 using Archipelago.MultiClient.Net.MessageLog.Messages;
 using LORAP.CustomUI;
+using LORAP.Patches;
 using LORAP.Utils;
 using UnityEngine;
 
@@ -27,6 +29,8 @@ namespace LORAP.Archipelago
         private static ArchipelagoSession session;
 
         internal static SessionData sessionData;
+
+        private static DeathLinkService deathlinkService = session.CreateDeathLinkService();
 
         internal static IReceivedItemsHelper Items => session.Items;
 
@@ -128,10 +132,22 @@ namespace LORAP.Archipelago
 
 
         // Attempt at making deathlink Method
-        internal static void SendDeathlinkMessage()
+        internal static void SendDeathLinkMessage()
         {
-            LogMessage message = "Deathlink has activated (this is just a test message)";
-            OnMessageRecieved(message);
+            deathlinkService.EnableDeathLink();
+            //testing just for a message
+            deathlinkService.SendDeathLink(new DeathLink("this person", "Died to an enemy."));
+          
         }
+
+        private static void RecieveDeathLink()
+        {
+            
+        }
+
+        //deathlinkService.OnDeathLinkReceived += (deathLinkObject) => {
+        //    // ... Kill your player(s).
+        //};
+
     }
 }
