@@ -20,6 +20,7 @@ namespace LORAP.Patches
     {
         private static readonly Dictionary<int, List<SephirahType>> ApStageOriginalFloorOnly = new Dictionary<int, List<SephirahType>>();
         private static readonly Dictionary<int, List<SephirahType>> ApStageOriginalExceptFloor = new Dictionary<int, List<SephirahType>>();
+        public static bool pressedForfeit = false;
 
         private static bool HasBattleTreeStageNodes()
         {
@@ -154,6 +155,11 @@ namespace LORAP.Patches
                 }
                 else
                 {
+                    //if forfeit button was pressed, don't add deathlink.
+                    if (!pressedForfeit)
+                        SessionManager.SendDeathLinkMessage();
+                    //to reset the bool
+                    pressedForfeit = false;
                     controller.battleState = BattleState.None;
                     GameSceneManager.Instance.ActivateUIController();
                     UIFloorPanel.firstSelectableState = FirstSelectableState.Center;
@@ -247,10 +253,10 @@ namespace LORAP.Patches
 
                     PlaythruManager.CheckEndConditions();
                 }//adding an else statement for deathlink
-                else
-                {
+                else if(!pressedForfeit)
                     SessionManager.SendDeathLinkMessage();
-                }
+                //to reset the bool 
+                pressedForfeit = false;
 
                 switch (stageModel.ClassInfo._id)
                 {
@@ -809,6 +815,10 @@ namespace LORAP.Patches
                             floor.Defeat();
 
                         StageController.Instance.EndBattle();
+
+                        //Add bool change here for deathlink
+                        pressedForfeit = true;
+
                     });
 
                     UIAlarmPopup.instance.txt_alarm.text = "Are you sure you want to forfeit the battle?";
@@ -1095,6 +1105,13 @@ namespace LORAP.Patches
             else
                 GlobalGameManager.Instance.LoadBattleScene();
         }
+
+        //deathlink recieved method here
+        internal static void OnRecievedDeathLink()
+        {
+            StageController.Instance.EndBattle();
+        }
+
 
         [HarmonyPatch(typeof(UIStoryProgressIconSlot), nameof(UIStoryProgressIconSlot.OnPointerClickLevelIcon))]
         [HarmonyPrefix]
