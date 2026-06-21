@@ -1106,13 +1106,6 @@ namespace LORAP.Patches
                 GlobalGameManager.Instance.LoadBattleScene();
         }
 
-        //deathlink recieved method here
-        internal static void OnRecievedDeathLink()
-        {
-            StageController.Instance.EndBattle();
-        }
-
-
         [HarmonyPatch(typeof(UIStoryProgressIconSlot), nameof(UIStoryProgressIconSlot.OnPointerClickLevelIcon))]
         [HarmonyPrefix]
         static bool StartApStageFromBattleTree(UIStoryProgressIconSlot __instance, int index)

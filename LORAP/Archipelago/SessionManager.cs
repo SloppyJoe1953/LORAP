@@ -30,7 +30,8 @@ namespace LORAP.Archipelago
 
         internal static SessionData sessionData;
 
-        private static DeathLinkService deathlinkService = session.CreateDeathLinkService();
+        //changed to public for now just to hardcode deathlink in
+        public static DeathLinkService deathlinkService = session.CreateDeathLinkService();
 
         internal static IReceivedItemsHelper Items => session.Items;
 
@@ -134,15 +135,18 @@ namespace LORAP.Archipelago
         // Attempt at making deathlink Method
         internal static void SendDeathLinkMessage()
         {
-            deathlinkService.EnableDeathLink();
             //testing just for a message
             deathlinkService.SendDeathLink(new DeathLink("this person", "Died to an enemy."));
           
         }
 
-        private static void RecieveDeathLink()
+        private static void OnDeathLinkReceived()
         {
-            
+            StageController.Instance.SetUnequipCardAll();
+            foreach (var floor in StageController.Instance._stageModel._floorList)
+                floor.Defeat();
+
+            StageController.Instance.EndBattle();
         }
 
         //deathlinkService.OnDeathLinkReceived += (deathLinkObject) => {

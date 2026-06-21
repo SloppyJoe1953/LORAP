@@ -1,3 +1,4 @@
+using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using GameSave;
 using LORAP.Archipelago;
 using LORAP.CustomUI;
@@ -60,6 +61,7 @@ namespace LORAP.Playthru
             // Init AP Managers
             ItemManager.Init();
             LocationManager.Init();
+            SessionManager.deathlinkService.EnableDeathLink();
 
             // Start Game
             //-- GlobalGameManager.ContinueGame
