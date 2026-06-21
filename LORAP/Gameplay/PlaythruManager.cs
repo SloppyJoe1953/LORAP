@@ -61,7 +61,6 @@ namespace LORAP.Playthru
             // Init AP Managers
             ItemManager.Init();
             LocationManager.Init();
-            SessionManager.deathlinkService.EnableDeathLink();
 
             // Start Game
             //-- GlobalGameManager.ContinueGame

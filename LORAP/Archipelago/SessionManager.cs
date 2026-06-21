@@ -31,7 +31,7 @@ namespace LORAP.Archipelago
         internal static SessionData sessionData;
 
         //changed to public for now just to hardcode deathlink in
-        public static DeathLinkService deathlinkService = session.CreateDeathLinkService();
+        public static DeathLinkService deathlinkService;
 
         internal static IReceivedItemsHelper Items => session.Items;
 
@@ -101,6 +101,11 @@ namespace LORAP.Archipelago
                 }
 
                 throw new Exception(text.TrimEnd());
+            }
+            else 
+            {
+                deathlinkService = session.CreateDeathLinkService();
+                deathlinkService.EnableDeathLink();
             }
 
             // Parse Slot Data
