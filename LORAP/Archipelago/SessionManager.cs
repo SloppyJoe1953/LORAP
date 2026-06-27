@@ -33,6 +33,7 @@ namespace LORAP.Archipelago
         //changed to public for now just to hardcode deathlink in
         public static DeathLinkService deathlinkService;
 
+        internal static DeathLinkService.DeathLinkReceivedHandler death;
         internal static IReceivedItemsHelper Items => session.Items;
 
         internal static IDataStorageHelper DataStorage => session.DataStorage;
@@ -104,8 +105,18 @@ namespace LORAP.Archipelago
             }
             else 
             {
+                //deathlinkService = session.CreateDeathLinkService();
+                DeathLinkProvider.CreateDeathLinkService(session);
                 deathlinkService = session.CreateDeathLinkService();
                 deathlinkService.EnableDeathLink();
+                Debug.Log("deathlink SHOULD be enabled");
+
+                deathlinkService.OnDeathLinkReceived += death =>
+                {
+                    Debug.Log("DEATHLINK WAS CALLED!!!!");
+                    OnDeathLinkReceived();
+                };
+                
             }
 
             // Parse Slot Data
@@ -141,11 +152,20 @@ namespace LORAP.Archipelago
         internal static void SendDeathLinkMessage()
         {
             //testing just for a message
-            deathlinkService.SendDeathLink(new DeathLink("this person", "Died to an enemy."));
-          
+            //DeathLinkProvider
+            Debug.Log("Player has died");
+            deathlinkService.EnableDeathLink();
+            //DeathLinkProvider.CreateDeathLinkService(session);
+            deathlinkService.SendDeathLink(new DeathLink("player", "Died to an enemy."));
+
         }
 
-        private static void OnDeathLinkReceived()
+
+
+        //public event DeathLinkService.DeathLinkReceivedHandler OnDeathLinkReceived
+        //DeathLinkService.DeathLinkReceivedHandler DeathLinkReceived() 
+
+        internal static void OnDeathLinkReceived()
         {
             StageController.Instance.SetUnequipCardAll();
             foreach (var floor in StageController.Instance._stageModel._floorList)
@@ -157,6 +177,8 @@ namespace LORAP.Archipelago
         //deathlinkService.OnDeathLinkReceived += (deathLinkObject) => {
         //    // ... Kill your player(s).
         //};
+
+        
 
     }
 }

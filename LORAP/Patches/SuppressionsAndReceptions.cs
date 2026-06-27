@@ -19,6 +19,8 @@ namespace LORAP.Patches
 {
     internal class SuppressionsAndReceptions
     {
+        public static bool pressedForfeit = false;
+
         // On Abno Suppression or Floor Realization end, send the checks & progress current abno fight #
         // Entire method is overriden because it's easier that way.
         [HarmonyPatch(typeof(StageController), nameof(StageController.EndBattlePhase_creature))]
@@ -118,6 +120,9 @@ namespace LORAP.Patches
                 }
                 else
                 {
+                    if (!pressedForfeit)
+                        SessionManager.SendDeathLinkMessage();
+                    pressedForfeit = false;
                     controller.battleState = BattleState.None;
                     GameSceneManager.Instance.ActivateUIController();
                     UIFloorPanel.firstSelectableState = FirstSelectableState.Center;
@@ -205,6 +210,9 @@ namespace LORAP.Patches
 
                     PlaythruManager.CheckEndConditions();
                 }
+                else if (!pressedForfeit)
+                    SessionManager.SendDeathLinkMessage();
+                pressedForfeit = false;
 
                 switch (stageModel.ClassInfo._id)
                 {
@@ -520,6 +528,8 @@ namespace LORAP.Patches
                             floor.Defeat();
 
                         StageController.Instance.EndBattle();
+
+                        pressedForfeit = true;
                     });
 
                     UIAlarmPopup.instance.txt_alarm.text = "Are you sure you want to forfeit the battle?";
