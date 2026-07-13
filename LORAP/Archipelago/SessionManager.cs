@@ -154,8 +154,6 @@ namespace LORAP.Archipelago
             //testing just for a message
             //DeathLinkProvider
             Debug.Log("Player has died");
-            deathlinkService.EnableDeathLink();
-            //DeathLinkProvider.CreateDeathLinkService(session);
             deathlinkService.SendDeathLink(new DeathLink("player", "Died to an enemy."));
 
         }
