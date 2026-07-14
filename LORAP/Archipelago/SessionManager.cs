@@ -26,6 +26,8 @@ namespace LORAP.Archipelago
 
     internal static class SessionManager // TODO: Make use of DataStore.TrackClientState()
     {
+        public static bool canSendDeathlink = true;
+
         private static ArchipelagoSession session;
 
         internal static SessionData sessionData;
@@ -158,7 +160,11 @@ namespace LORAP.Archipelago
             //testing just for a message
             //DeathLinkProvider
             Debug.Log("Player has died");
-            deathlinkService.SendDeathLink(new DeathLink("player", "Died to an enemy."));
+            if (canSendDeathlink)
+            {
+                deathlinkService.SendDeathLink(new DeathLink("player", "Died to an enemy."));
+            }
+            canSendDeathlink = true;
 
         }
 
@@ -169,11 +175,20 @@ namespace LORAP.Archipelago
 
         internal static void OnDeathLinkReceived()
         {
-            StageController.Instance.SetUnequipCardAll();
-            foreach (var floor in StageController.Instance._stageModel._floorList)
-                floor.Defeat();
+            IEnumerator AddLog()
+            {
+                yield return new WaitForSeconds(0);
+                canSendDeathlink = false;
 
-            StageController.Instance.EndBattle();
+
+                StageController.Instance.SetUnequipCardAll();
+                foreach (var floor in StageController.Instance._stageModel._floorList)
+                    floor.Defeat();
+
+                StageController.Instance.EndBattle();
+            }
+
+            Timing.Coroutine(AddLog());
         }
 
         //deathlinkService.OnDeathLinkReceived += (deathLinkObject) => {
