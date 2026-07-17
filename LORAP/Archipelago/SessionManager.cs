@@ -178,14 +178,17 @@ namespace LORAP.Archipelago
             IEnumerator AddLog()
             {
                 yield return new WaitForSeconds(0);
-                canSendDeathlink = false;
+                if (StageController.Instance.battleState != StageController.BattleState.None) //this prevents instantly losing when recieving a deathlink outside of a fight, then going into a fight
+                {
+                    canSendDeathlink = false;
 
 
-                StageController.Instance.SetUnequipCardAll();
-                foreach (var floor in StageController.Instance._stageModel._floorList)
-                    floor.Defeat();
+                    StageController.Instance.SetUnequipCardAll();
+                    foreach (var floor in StageController.Instance._stageModel._floorList)
+                        floor.Defeat();
 
-                StageController.Instance.EndBattle();
+                    StageController.Instance.EndBattle();
+                }
             }
 
             Timing.Coroutine(AddLog());
